@@ -1,0 +1,64 @@
+# Предмет определяется по item_model (из ресурспака: assets/server/items/dragon_blade.json)
+item-models:
+  - "server:dragon_blade"
+base-material: NETHERITE_SWORD
+
+# 1. Усиленный удар
+power-hit:
+  hits-needed: 4          # после стольких попаданий следующий удар усиленный
+  multiplier: 2.0         # во сколько раз больше урона
+  miss-on-block: true     # удар по блоку тоже считается промахом
+
+# 2. Энергетическое поле (ПКМ)
+field:
+  radius: 7               # радиус поля в блоках
+  delay-seconds: 2        # через сколько секунд поле наносит урон
+  damage: 8.0             # урон тем, кто остался внутри (8 = 4 сердца, броня учитывается)
+  cooldown-seconds: 20    # перезарядка (0 = без перезарядки)
+  color-start: "#C77DFF"
+  color-end: "#4B1FA8"
+
+# 3. Волна Пустоты (Шифт + ПКМ)
+wave:
+  radius: 5               # радиус в блоках
+  delay-seconds: 1.5      # через сколько секунд срабатывает
+  damage: 40.0            # урон (40 = 20 сердец, броня учитывается)
+  slowness-level: 3       # Замедление III
+  slowness-seconds: 5     # сколько секунд длится замедление
+  knockback: 1.6          # сила отталкивания
+  vertical: 0.5           # подбрасывание вверх
+  cooldown-seconds: 30    # перезарядка (0 = без перезарядки)
+  follow-caster: true     # волна следует за вами, пока заряжается (false - остаётся на месте)
+  color-start: "#8B5CF6"
+  color-end: "#1E1B4B"
+
+# Название и описание (MiniMessage)
+# Подставляются: %hits% %multiplier% %radius% %delay% %damage% %cooldown%
+# и для Волны: %w_radius% %w_delay% %w_damage% %w_level% %w_cooldown%
+# Строка с %cooldown% скрывается, если перезарядка 0.
+item:
+  unbreakable: true
+  name: "<!i><b><#C77DFF>Void Blade"
+  lore:
+    - "<!i><dark_purple><st>                                  </st>"
+    - "<!i><b><gold>ЛЕГЕНДАРНОЕ ОРУЖИЕ"
+    - ""
+    - "<!i><white>Клинок, рождённый в пустоте Края."
+    - ""
+    - "<!i><#C77DFF>✦ Пассивно: <white>Усиленный удар"
+    - "<!i><white>После %hits% попаданий следующий удар"
+    - "<!i><white>наносит x%multiplier% урона."
+    - "<!i><white>Промах сбрасывает счётчик."
+    - ""
+    - "<!i><#C77DFF>✦ Способность: <white>Энергетическое поле (ПКМ)"
+    - "<!i><white>Создаёт поле радиусом %radius% блоков."
+    - "<!i><white>Через %delay% сек. наносит %damage% урона"
+    - "<!i><white>всем, кто не успел из него выбраться."
+    - "<!i><gray>Перезарядка: %cooldown% секунд"
+    - ""
+    - "<!i><#C77DFF>✦ Способность: <white>Волна Пустоты (Шифт + ПКМ)"
+    - "<!i><white>Через %w_delay% сек. отталкивает всех"
+    - "<!i><white>в радиусе %w_radius% блоков, накладывает"
+    - "<!i><white>Замедление %w_level% и наносит %w_damage% урона."
+    - "<!i><gray>Перезарядка: %w_cooldown% секунд"
+    - "<!i><dark_purple><st>                                  </st>"

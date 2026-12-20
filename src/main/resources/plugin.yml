@@ -1,0 +1,11 @@
+name: DragonBlade
+version: 1.0.0
+main: ru.dragonblade.DragonBlade
+api-version: '1.21'
+commands:
+  dragonblade:
+    description: Выдать Void Blade
+    usage: /dragonblade give [игрок]
+permissions:
+  dragonblade.give:
+    default: op
